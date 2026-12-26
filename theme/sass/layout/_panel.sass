@@ -1,0 +1,33 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.panel
+    flex: 0 1 auto
+    min-height: 0
+    +u.flexbox($direction: column)
+    background-color: u.$panel-dark
+    padding: f.rem(15)
+    border-radius: u.$radius-large
+    overflow-y: auto
+    max-height: calc(100vh - #{f.rem(100)})
+
+.panel::-webkit-scrollbar,
+.list-area::-webkit-scrollbar,
+.form-panel::-webkit-scrollbar
+    width: f.rem(8)
+
+.panel::-webkit-scrollbar-track,
+.list-area::-webkit-scrollbar-track,
+.form-panel::-webkit-scrollbar-track
+    background: transparent
+
+.panel::-webkit-scrollbar-thumb,
+.list-area::-webkit-scrollbar-thumb,
+.form-panel::-webkit-scrollbar-thumb
+    background: u.$scrollbar-thumb
+    border-radius: f.rem(4)
+
+.panel::-webkit-scrollbar-thumb:hover,
+.list-area::-webkit-scrollbar-thumb:hover,
+.form-panel::-webkit-scrollbar-thumb:hover
+    background: u.$scrollbar-thumb-hover

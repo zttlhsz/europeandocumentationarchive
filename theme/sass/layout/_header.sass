@@ -1,0 +1,31 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.wrap
+    max-width: u.$max-width
+    margin: f.rem(15) auto 0
+    padding: f.rem(30)
+    padding-bottom: 0
+    flex: 0 1 auto
+    min-height: 0
+    +u.flexbox($direction: column)
+
+header
+    +u.flexbox($align-items: center, $justify-content: space-between, $gap: f.rem(16))
+    margin-bottom: f.rem(18)
+
+.brand
+    +u.flexbox($align-items: center, $gap: u.$gap)
+
+.logo
+    width: f.rem(48)
+    height: f.rem(48)
+    border-radius: f.rem(10)
+    background: linear-gradient(135deg, u.$accent, u.$accent-2)
+    +u.flexbox($align-items: center, $justify-content: center)
+    color: u.$surface-light
+    font-weight: 700
+
+    & i
+        font-size: f.rem(24)
+        font-weight: 300

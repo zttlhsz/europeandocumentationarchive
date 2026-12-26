@@ -1,0 +1,97 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.toolbar
+    +u.flexbox($align-items: center, $gap: f.rem(10))
+    margin-bottom: f.rem(20)
+
+.search,
+.select,
+select
+    padding: f.rem(8) f.rem(10)
+    border-radius: f.rem(10)
+    background-color: u.$panel-dark
+    border: f.rem(1) solid u.$border-light
+    color: u.$text-light
+    font-size: f.rem(10.67)
+
+.select,
+select
+    option
+        background-color: u.$panel-dark
+        color: u.$text-light
+
+.list-area
+    flex: 1
+    overflow-y: auto
+    min-height: f.rem(300)
+    max-height: calc(100vh - #{f.rem(220)})
+    padding-right: f.rem(6)
+
+.table
+    width: 100%
+    border-collapse: collapse
+    font-size: f.rem(13)
+    table-layout: fixed
+
+thead th
+    position: sticky
+    top: 0
+    background-color: u.$panel-dark
+    padding: f.rem(10) f.rem(8)
+    text-align: left
+    color: u.$text-light
+    font-weight: u.$font-weight-semi
+    font-size: f.rem(14)
+
+tbody
+    tr
+        cursor: pointer
+
+    td
+        padding: f.rem(5) f.rem(10)
+        padding-bottom: f.rem(7)
+        border-top: f.rem(1) solid u.$border-subtle
+        vertical-align: middle
+        background: transparent
+        overflow: hidden
+        text-overflow: ellipsis
+        white-space: nowrap
+
+.table
+    th:nth-child(1), td:nth-child(1)
+        width: f.rem(55)
+    th:nth-child(2), td:nth-child(2)
+        width: f.rem(85)
+    th:nth-child(3), td:nth-child(3)
+        width: f.rem(65)
+    th:nth-child(4), td:nth-child(4)
+        width: f.rem(250)
+    th:nth-child(5), td:nth-child(5)
+        width: f.rem(200)
+    th:nth-child(6), td:nth-child(6)
+        width: f.rem(85)
+    th:nth-child(7), td:nth-child(7)
+        width: f.rem(90)
+    th:nth-child(8), td:nth-child(8)
+        width: f.rem(100)
+
+tr.selected
+    background: hsla(179.21, 84.36%, 35.1%, 0.2)
+
+.table-info
+    font-size: f.rem(10.4)
+    color: u.$surface-light
+    text-align: center
+    +u.flexbox($direction: column, $align-items: center, $justify-content: center, $gap: f.rem(8), $wrap: wrap)
+    padding: f.rem(12)
+    position: sticky
+    bottom: 0
+    z-index: 1
+    background-color: u.$panel-dark
+
+    span
+        background-color: u.$accent
+        color: u.$surface-light
+        border-radius: f.rem(15)
+        padding: f.rem(7)

@@ -1,0 +1,54 @@
+@use 'functions' as f
+@use 'sass:math'
+@use 'sass:string'
+
+$breakpoints: (
+  'small': f.em(600),
+  'medium': f.em(900),
+  'large': f.em(1200),
+)
+
+=transition($duration: 0.2s, $easing: ease-in-out)
+  transition: all $duration $easing
+
+=flexbox($display: flex, $direction: null, $align-items: null, $justify-content: null, $gap: null, $wrap: null)
+  display: $display
+  @if $direction != null
+    flex-direction: $direction
+  @if $align-items != null
+    align-items: $align-items
+  @if $justify-content != null
+    justify-content: $justify-content
+  @if $gap != null
+    gap: $gap
+  @if $wrap != null
+    flex-wrap: $wrap
+
+=grid($columns: null, $rows: null, $gap: null, $align-items: null, $justify-content: null, $justify-items: null)
+  display: grid
+  @if $columns != null
+    grid-template-columns: $columns
+  @if $rows != null
+    grid-template-rows: $rows
+  @if $gap != null
+    gap: $gap
+  @if $align-items != null
+    align-items: $align-items
+  @if $justify-content != null
+    justify-content: $justify-content
+  @if $justify-items != null
+    justify-items: $justify-items
+
+=fs-fluid($min-vw, $max-vw, $min-value, $max-value)
+  $factor: math.div(1, ($max-vw - $min-vw)) * ($max-value - $min-value)
+  $calc-value: string.unquote('#{ $min-value - ($min-vw * $factor) } + #{ 100vw * $factor }')
+
+  font-size: $min-value
+  font-size: clamp(#{if(sass($min-value > $max-value): $max-value; else: $min-value)}, #{$calc-value}, #{if(sass($min-value > $max-value): $min-value; else: $max-value)})
+=breakpoint($size)
+  @media (width >= map-get($breakpoints, $size))
+    @content
+
+=breakpoint-down($size)
+  @media (width < map-get($breakpoints, $size))
+    @content

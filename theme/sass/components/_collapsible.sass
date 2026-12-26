@@ -1,0 +1,39 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.collapsible
+    +u.flexbox($direction: column, $gap: f.rem(5))
+    border-bottom: f.rem(1) solid u.$border-subtle
+    padding-bottom: f.rem(5)
+
+    .field-header
+        font-weight: u.$font-weight-semi
+        cursor: pointer
+        +u.flexbox($align-items: center, $justify-content: space-between)
+        position: relative
+
+        i
+            font-size: f.rem(14)
+            margin-left: f.rem(8)
+            transition: transform 0.2s
+
+    .hint
+        font-size: f.rem(12)
+        font-weight: normal
+        color: u.$muted
+        padding-bottom: f.rem(10)
+        display: block
+
+    .field-content
+        display: none
+        font-size: f.rem(12)
+        font-weight: normal
+        color: u.$muted
+        padding-bottom: f.rem(10)
+
+    &.open
+        .field-content
+            display: block
+
+        .hint
+            display: none

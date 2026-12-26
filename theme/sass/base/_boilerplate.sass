@@ -1,0 +1,36 @@
+@use '../utils' as u
+
+*, *::before, *::after
+    box-sizing: border-box
+
+html, body
+    height: 100%
+    margin: 0
+
+html
+    font-family: u.$primary-font
+
+body
+    +u.flexbox($direction: column)
+    background-color: u.$bg
+    color: u.$text-light
+    -webkit-font-smoothing: antialiased
+    overflow: hidden
+
+#app
+    flex: 1
+    +u.flexbox($direction: column)
+    min-height: 0
+
+::selection
+    background-color: u.$accent
+    color: u.$surface-light
+
+button, a
+    +u.transition
+
+a
+    color: u.$accent
+    text-decoration: none
+    &:hover
+        color: u.$accent-2

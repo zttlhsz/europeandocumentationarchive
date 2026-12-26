@@ -1,0 +1,32 @@
+<div class="panel">
+  <div class="toolbar">
+    <input type="text" class="search" placeholder="Search...">
+    <select id="countryFilter" class="select"></select>
+    <select id="ownerFilter" class="select"></select>
+    <select id="completedFilter" class="select">
+      <option value="">Completed Date</option>
+      <option value="asc">A-Z</option>
+      <option value="desc">Z-A</option>
+    </select>
+    <div id="itemCounter" class="chip">0 items</div>
+  </div>
+
+  <div class="list-area">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Country</th>
+          <th>IPO#</th>
+          <th>SO#</th>
+          <th>Customer Account</th>
+          <th>Customer PO#</th>
+          <th>Shipment Date</th>
+          <th>Completed Date</th>
+          <th>Owner</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <div class="table-info"><span>Showing up to 50 records per page</span></div>
+  </div>
+</div>

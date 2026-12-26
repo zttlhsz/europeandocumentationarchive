@@ -1,0 +1,37 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.controls
+    +u.flexbox($align-items: center, $gap: f.rem(10))
+
+.btn
+    background: u.$accent
+    border: none
+    color: u.$surface-light
+    padding: f.rem(8) f.rem(12)
+    border-radius: f.rem(10)
+    cursor: pointer
+    font-weight: u.$font-weight-semi
+
+    &.ghost
+        background: transparent
+        border: f.rem(1) solid hsla(0, 0%, 100%, 0.06)
+        color: u.$muted
+
+    &.warn
+        background: u.$danger
+
+.theme-toggle
+    background: u.$accent
+    color: u.$surface-light
+    border: none
+    border-radius: 50%
+    padding: f.rem(10) f.rem(11) f.rem(12)
+    font-size: f.rem(18)
+    +u.flexbox($align-items: center, $justify-content: center)
+    cursor: pointer
+    box-shadow: 0 f.rem(2) f.rem(8) hsla(0, 0%, 0%, 0.2)
+
+    &:hover
+        transform: scale(1.1)
+        background: u.$accent-2

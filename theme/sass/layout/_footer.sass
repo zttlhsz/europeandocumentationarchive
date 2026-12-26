@@ -1,0 +1,15 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+footer
+    flex: 1 1 auto
+    width: 100%
+    min-height: u.$footer-height
+    padding: f.rem(8) f.rem(16)
+    +u.flexbox($align-items: center, $justify-content: center, $gap: f.rem(4), $wrap: wrap)
+    color: u.$muted
+    font-size: f.rem(12)
+    text-align: center
+
+    p
+        margin: 0

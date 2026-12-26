@@ -1,0 +1,60 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+body.light-theme
+    background-color: u.$light-bg
+    color: u.$text-dark
+
+    .panel,
+    .table-info,
+    thead th,
+    .search,
+    .select
+        background-color: u.$surface-light
+        color: u.$text-dark
+
+    .panel
+        box-shadow: 0 f.rem(5) f.rem(20) u.$light-shadow
+    
+    tbody td
+        border-top-color: u.$light-bg
+
+    .select,
+    .search
+        border-color: hsl(0, 0%, 80%)
+
+    .select option,
+    select option
+        background-color: u.$surface-light
+        color: u.$text-dark
+
+    .form-panel
+        background-color: u.$panel
+        color: u.$text-dark
+
+    .pagination-control
+        border-color: hsl(0, 0%, 80%)
+        background-color: u.$surface-light
+        color: u.$text-dark
+
+        &:hover:not(:disabled),
+        &.active
+            background-color: u.$accent
+            border-color: u.$accent
+            color: u.$surface-light
+
+    .close-btn
+        background-color: u.$accent
+        color: u.$surface-light
+
+    .form-field .value
+        color: u.$text-dark
+
+    .collapsible
+        .field-header
+            background: none
+            color: u.$text-dark
+
+        .field-content,
+        .hint
+            color: u.$text-dark

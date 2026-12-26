@@ -1,0 +1,49 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.pagination
+    +u.flexbox($align-items: center, $justify-content: center, $gap: f.rem(4), $wrap: wrap)
+    padding: 0
+
+    &-pages
+        +u.flexbox($align-items: center, $gap: f.rem(4))
+
+    &-control
+        +u.flexbox($display: inline-flex, $align-items: center, $justify-content: center)
+        min-width: f.rem(30)
+        height: f.rem(30)
+        padding: 0 f.rem(6)
+        border: f.rem(1) solid u.$border-light
+        border-radius: u.$radius
+        background: u.$panel-dark
+        color: u.$text-light
+        font-size: inherit
+        cursor: pointer
+
+        &:hover:not(:disabled),
+        &.active
+            background: u.$accent
+            border-color: u.$accent
+            color: u.$surface-light
+
+        &:disabled
+            opacity: 0.45
+            cursor: not-allowed
+
+        i
+            font-size: f.rem(16)
+
+    &-ellipsis,
+    &-status
+        color: u.$muted
+
+    &-ellipsis
+        padding: 0 f.rem(4)
+
+    &-status
+        +u.flexbox($display: inline-flex, $align-items: center)
+        background-color: u.$accent
+        color: u.$surface-light
+        border-radius: f.rem(15)
+        padding: f.rem(7)
+        font-size: inherit

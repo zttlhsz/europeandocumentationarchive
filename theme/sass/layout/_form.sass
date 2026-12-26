@@ -1,0 +1,72 @@
+@use '../utils' as u
+@use '../utils/functions' as f
+
+.overlay
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    background: hsla(0, 0%, 0%, 0.6)
+    +u.flexbox($align-items: center, $justify-content: center)
+    z-index: 1000
+    overflow-y: auto
+    transition: opacity 0.3s
+
+    &.hidden
+        display: none
+
+.form-panel
+    background-color: u.$panel-dark
+    padding: f.rem(30)
+    border-radius: u.$radius-large
+    width: calc(100vw - f.rem(200))
+    height: calc(100vh - f.rem(100))
+    +u.flexbox($direction: column)
+    position: relative
+    overflow-y: overlay
+    scrollbar-width: none
+    font-size: f.rem(13.6)
+
+.form-header
+    font-weight: 800
+    font-size: f.rem(18.4)
+    padding-bottom: f.rem(25)
+
+.close-btn
+    position: absolute
+    top: f.rem(15)
+    right: f.rem(15)
+    background: u.$accent
+    border: none
+    color: u.$surface-light
+    border-radius: 50%
+    width: f.rem(30)
+    height: f.rem(30)
+    cursor: pointer
+    font-size: f.rem(16)
+    +u.flexbox($align-items: center, $justify-content: center)
+
+.form-content
+    +u.flexbox($gap: f.rem(100), $wrap: wrap)
+    margin-top: f.rem(10)
+
+.left-section
+    flex: 7
+    +u.flexbox($direction: column, $gap: f.rem(15))
+
+.right-section
+    flex: 3
+    +u.flexbox($direction: column, $gap: f.rem(15))
+
+.form-field
+    label
+        font-weight: u.$font-weight-semi
+        display: block
+        margin-bottom: f.rem(5)
+
+    .value
+        font-size: f.rem(12)
+        font-weight: normal
+        color: u.$muted
+        padding-bottom: f.rem(10)
